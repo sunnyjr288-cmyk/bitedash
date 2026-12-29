@@ -1,0 +1,16 @@
+.bd-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;cursor:pointer}
+.bd-bg,.bd-hero{background:#1F1A17}
+.bd-bg{position:absolute;inset:0;transition:opacity .8s}
+.bd-splash .bd-logo{position:relative;width:min(84vw,760px);height:auto;transform-origin:0 0}
+.bd-hero{position:absolute;inset:0;z-index:5;display:grid;place-items:center;border-radius:inherit;transition:opacity .8s}
+.bd-hero .bd-logo{width:80%;max-width:420px;height:auto}
+.bd-hide{opacity:0;pointer-events:none}
+.bd-logo *{transform-box:fill-box;transform-origin:center}
+.bd-play .bd-tile{animation:bd-pop .8s cubic-bezier(.3,1.6,.5,1) both}
+.bd-play .bd-b{animation:bd-run .7s .6s ease-out both}
+.bd-play .bd-line{animation:bd-run .5s ease-out both}
+.bd-play .bd-bite{animation:bd-chomp .2s ease-out both}
+.bd-play .bd-word{animation:bd-run .7s ease-out both}
+@keyframes bd-pop{from{transform:scale(0) rotate(-25deg)}}
+@keyframes bd-run{from{opacity:0;transform:translateX(-28px)}}
+@keyframes bd-chomp{from{transform:scale(0)}}

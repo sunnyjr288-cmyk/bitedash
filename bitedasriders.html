@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apply to become a BiteDash delivery rider." />
+  <title>Become a BiteDash Rider</title>
+  <link rel="stylesheet" href="./intro.css">
+  <link rel="icon" type="image/svg+xml" href="./bitedash-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="rider-registration-page">
+  <header class="nav">
+    <a class="brand" href="../index.html#home" aria-label="BiteDash home">
+      <img src="./bitedash-rider-logo.svg" alt="BiteDash Rider" height="40">
+    </a>
+    <div class="nav-actions">
+      <a class="cart-button rider-nav-link" href="#application">Apply to ride</a>
+    </div>
+  </header>
+
+  <main class="rider-main">
+    <section class="rider-hero">
+      <div class="rider-hero-copy">
+        <p class="eyebrow">Join the BiteDash team</p>
+        <h1>Good food needs <em>great riders.</em></h1>
+        <p class="rider-lead">Bring local meals to doorsteps around your community. Tell us a little about yourself and our team will be in touch.</p>
+        <a class="primary-button rider-hero-button" href="#application">Start your application <span aria-hidden="true">→</span></a>
+      </div>
+      <aside class="rider-hero-card" aria-label="Rider role highlights">
+        <span class="rider-icon" aria-hidden="true">↗</span>
+        <p class="eyebrow">Deliver with BiteDash</p>
+        <h2>Make every delivery count.</h2>
+        <ul>
+          <li>Choose the vehicle that works for you</li>
+          <li>Share your preferred availability</li>
+          <li>Help local restaurants reach more people</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="rider-application" id="application" aria-labelledby="applicationTitle">
+      <div class="rider-application-copy">
+        <p class="eyebrow">Rider registration</p>
+        <h2 id="applicationTitle">Tell us about yourself</h2>
+        <p>Complete the form to apply. Please use contact details where we can reach you.</p>
+        <div class="rider-response-note">
+          <strong>What happens next?</strong>
+          <p>We’ll review your details and contact you about the next steps.</p>
+        </div>
+      </div>
+
+      <form
+        id="riderForm"
+        class="rider-form"
+        action="https://formsubmit.co/ajax/victorsunnyjrt@gmail.com"
+        method="POST"
+      >
+        <input type="hidden" name="_subject" value="New BiteDash rider application">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="rider-honeypot" aria-hidden="true">
+          <label for="riderWebsite">Leave this field empty</label>
+          <input id="riderWebsite" type="text" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="rider-field-grid">
+          <div class="rider-field">
+            <label for="riderName">Full name</label>
+            <input id="riderName" name="Full name" type="text" autocomplete="name" required>
+          </div>
+          <div class="rider-field">
+            <label for="riderEmail">Email address</label>
+            <input id="riderEmail" name="Email" type="email" autocomplete="email" required>
+          </div>
+          <div class="rider-field">
+            <label for="riderPhone">Phone number</label>
+            <input id="riderPhone" name="Phone number" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="rider-field">
+            <label for="riderArea">City or delivery area</label>
+            <input id="riderArea" name="City or delivery area" type="text" autocomplete="address-level2" required>
+          </div>
+          <div class="rider-field">
+            <label for="riderVehicle">Preferred vehicle</label>
+            <select id="riderVehicle" name="Preferred vehicle" required>
+              <option value="">Choose a vehicle</option>
+              <option value="Motorcycle">Motorcycle</option>
+              <option value="Bicycle">Bicycle</option>
+              <option value="Car">Car</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="rider-field">
+            <label for="riderAvailability">Availability</label>
+            <select id="riderAvailability" name="Availability" required>
+              <option value="">Choose availability</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Weekends">Weekends</option>
+              <option value="Flexible">Flexible</option>
+            </select>
+          </div>
+          <div class="rider-field rider-field-full">
+            <label for="riderExperience">Delivery experience <span>(optional)</span></label>
+            <textarea id="riderExperience" name="Delivery experience" rows="4" placeholder="Tell us briefly about any delivery or customer service experience."></textarea>
+          </div>
+        </div>
+
+        <label class="rider-consent">
+          <input type="checkbox" name="Contact consent" value="Yes" required>
+          <span>I agree to be contacted about my rider application.</span>
+        </label>
+
+        <p class="rider-privacy-note">Your application will be sent to victorsunnyjrt@gmail.com through FormSubmit. Don’t include passwords, bank details, or identity document numbers.</p>
+        <p id="formStatus" role="status" aria-live="polite" hidden></p>
+        <button id="submitBtn" class="primary-button rider-submit" type="submit">Send application</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="../index.html#home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>BiteDash</span>
+    </a>
+    <p>Good food, delivered fast.</p>
+    <a class="rider-footer-link" href="../index.html#home">Back to BiteDash app</a>
+  </footer>
+  <script src="./intro-rider.js"></script>
+  <script>
+    const form = document.getElementById("riderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("formStatus");
+
+    function showStatus(message, isError = false) {
+      statusEl.textContent = message;
+      statusEl.hidden = false;
+      statusEl.style.color = isError ? "#b91c1c" : "#15803d";
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (window.location.protocol === "file:") {
+        showStatus(
+          "Please open this page through a web server (like VS Code Live Server) so FormSubmit can send your application.",
+          true
+        );
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusEl.hidden = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form)
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success !== "false") {
+          showStatus("Application sent! We will contact you soon.");
+          form.reset();
+        } else {
+          showStatus(data.message || "Something went wrong. Please try again.", true);
+        }
+      } catch {
+        showStatus("Network error. Make sure you are online and try again.", true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send application";
+      }
+    });
+  </script>
+</body>
+</html>

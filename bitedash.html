@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BiteDash - Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./intro.css" />
+  <link rel="stylesheet" href="./intro-glass.css" />
+  <link rel="stylesheet" href="./upgrades.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#home" aria-label="BiteDash home">
+      <img src="./bitedash-icon.svg" alt="" width="40" height="40">
+      <span>BiteDash</span>
+    </a>
+    <div class="nav-actions">
+      <button class="icon-button" type="button" aria-label="Notifications">
+        <span aria-hidden="true">♢</span>
+      </button>
+      <button class="cart-button" type="button" id="cartButton" aria-haspopup="dialog" aria-controls="cartPanel">
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="homePage" class="page-view">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Fresh flavors, fast delivery</p>
+          <h1>Good food.<br><em>Great mood.</em></h1>
+          <p class="hero-subtitle">Discover local favorites and get them delivered right to your door.</p>
+          <form class="search-box" role="search" onsubmit="return false;">
+            <span aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search restaurants or cuisines"
+              aria-label="Search restaurants or cuisines"
+              autocomplete="off"
+            />
+            <button id="searchButton" type="submit">Search</button>
+          </form>
+        </div>
+
+        <div class="hero-art" role="region" aria-label="BiteDash food photo slideshow">
+          <div class="food-slideshow" id="foodSlideshow"></div>
+          <div class="hero-intro" aria-hidden="true">
+            <div class="intro-wordmark">
+              <span class="intro-brand-mark">B</span>
+              <span class="intro-brand-name">BiteDash</span>
+            </div>
+            <svg class="delivery-scooter" viewBox="0 0 180 68" fill="none">
+              <path class="motion-line" d="M9 24h24M1 34h27M16 44h17" />
+              <circle class="scooter-wheel" cx="52" cy="50" r="13" />
+              <circle class="scooter-wheel" cx="132" cy="50" r="13" />
+              <path class="scooter-frame" d="m52 50 21-24h31l28 24m-59-24 19 24h40m-29-24h18l10 12m-5-12h14" />
+              <rect class="delivery-bag" x="85" y="5" width="36" height="27" rx="4" />
+              <path class="delivery-bag-mark" d="M95 13h16m-16 7h12" />
+            </svg>
+            <p>Good food is on its way</p>
+          </div>
+          <div class="slideshow-controls">
+            <span id="slideCounter" aria-live="polite">1 / 6</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Explore</p>
+            <h2>Popular categories</h2>
+          </div>
+          <button class="text-button" type="button">View all <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="categories" id="categories" role="group" aria-label="Food categories">
+          <button class="category active" type="button" data-category="All" aria-pressed="true">
+            <span class="category-icon" aria-hidden="true">✦</span><span>All</span>
+          </button>
+          <button class="category" type="button" data-category="Pizza" aria-pressed="false">
+            <span class="category-icon pizza" aria-hidden="true">●</span><span>Pizza</span>
+          </button>
+          <button class="category" type="button" data-category="Burgers" aria-pressed="false">
+            <span class="category-icon burger" aria-hidden="true">◆</span><span>Burgers</span>
+          </button>
+          <button class="category" type="button" data-category="Healthy" aria-pressed="false">
+            <span class="category-icon healthy" aria-hidden="true">❧</span><span>Healthy</span>
+          </button>
+          <button class="category" type="button" data-category="Asian" aria-pressed="false">
+            <span class="category-icon asian" aria-hidden="true">◉</span><span>Asian</span>
+          </button>
+          <button class="category" type="button" data-category="Desserts" aria-pressed="false">
+            <span class="category-icon dessert" aria-hidden="true">●</span><span>Desserts</span>
+          </button>
+          <button class="category" type="button" data-category="Halal" aria-pressed="false">
+            <span class="category-icon halal" aria-hidden="true">●</span><span>Halal</span>
+          </button>
+        </div>
+
+        <div class="section-heading restaurants-heading">
+          <div>
+            <p class="eyebrow">Near you</p>
+            <h2>Top restaurants near you</h2>
+          </div>
+          <div class="carousel-actions">
+            <button type="button" aria-label="Previous restaurants">←</button>
+            <button type="button" aria-label="Next restaurants">→</button>
+          </div>
+        </div>
+
+        <div class="restaurant-grid" id="restaurantGrid">
+          <article class="restaurant-card" data-id="green-bowl" data-category="Healthy" data-name="The Green Bowl healthy salad bowl">
+            <a class="restaurant-link" href="#restaurant/green-bowl" aria-label="View The Green Bowl menu">
+              <div class="card-image green">
+                <span class="tag">20% OFF</span>
+              </div>
+            </a>
+            <div class="card-body">
+              <a class="restaurant-info" href="#restaurant/green-bowl">
+                <div class="card-title"><h3>The Green Bowl</h3><span>★ 4.8</span></div>
+                <p>Healthy Salads · Açaí Bowls</p>
+                <div class="meta"><span>25–35 min</span><span aria-hidden="true">•</span><span>$1.99 delivery</span></div>
+              </a>
+              <button class="add-button" type="button" data-restaurant="green-bowl" data-item="featured">Add</button>
+            </div>
+          </article>
+
+          <article class="restaurant-card" data-id="casa-mia" data-category="Pizza" data-name="Casa Mia pizza Italian wood fired">
+            <a class="restaurant-link" href="#restaurant/casa-mia" aria-label="View Casa Mia menu">
+              <div class="card-image red"></div>
+            </a>
+            <div class="card-body">
+              <a class="restaurant-info" href="#restaurant/casa-mia">
+                <div class="card-title"><h3>Casa Mia</h3><span>★ 4.7</span></div>
+                <p>Italian Pizza · Italian Pasta</p>
+                <div class="meta"><span>20–30 min</span><span aria-hidden="true">•</span><span>Free delivery</span></div>
+              </a>
+              <button class="add-button" type="button" data-restaurant="casa-mia" data-item="featured">Add</button>
+            </div>
+          </article>
+
+          <article class="restaurant-card" data-id="stack-shack" data-category="Burgers" data-name="Stack Shack burgers fries">
+            <a class="restaurant-link" href="#restaurant/stack-shack" aria-label="View Stack Shack menu">
+              <div class="card-image mustard"></div>
+            </a>
+            <div class="card-body">
+              <a class="restaurant-info" href="#restaurant/stack-shack">
+                <div class="card-title"><h3>Stack Shack</h3><span>★ 4.9</span></div>
+                <p>Burgers · Fries · Shakes</p>
+                <div class="meta"><span>15–25 min</span><span aria-hidden="true">•</span><span>$0.99 delivery</span></div>
+              </a>
+              <button class="add-button" type="button" data-restaurant="stack-shack" data-item="featured">Add</button>
+            </div>
+          </article>
+
+          <article class="restaurant-card" data-id="sandies" data-category="Halal" data-name="Sandies halal subs sandwiches wraps">
+            <a class="restaurant-link" href="#restaurant/sandies" aria-label="View Sandies menu">
+              <div class="card-image brown">
+                <span class="tag">20% OFF</span>
+              </div>
+            </a>
+            <div class="card-body">
+              <a class="restaurant-info" href="#restaurant/sandies">
+                <div class="card-title"><h3>Sandies</h3><span>★ 4.8</span></div>
+                <p>Halal Subs · Sandwiches · Wraps</p>
+                <div class="meta"><span>25–35 min</span><span aria-hidden="true">•</span><span>$1.99 delivery</span></div>
+              </a>
+              <button class="add-button" type="button" data-restaurant="sandies" data-item="featured">Add</button>
+            </div>
+          </article>
+
+          <article class="restaurant-card" data-id="song-pad-thai" data-category="Asian" data-name="Mr Song's Pad Thai Thai Asian noodles">
+            <a class="restaurant-link" href="#restaurant/song-pad-thai" aria-label="View Mr. Song's Pad Thai menu">
+              <div class="card-image asian-dish">
+                <span class="tag">20% OFF</span>
+              </div>
+            </a>
+            <div class="card-body">
+              <a class="restaurant-info" href="#restaurant/song-pad-thai">
+                <div class="card-title"><h3>Mr. Song's Pad Thai</h3><span>★ 5.0</span></div>
+                <p>Thai · Noodles · Asian Dishes</p>
+                <div class="meta"><span>20–30 min</span><span aria-hidden="true">•</span><span>Free delivery</span></div>
+              </a>
+              <button class="add-button" type="button" data-restaurant="song-pad-thai" data-item="featured">Add</button>
+            </div>
+          </article>
+
+          <article class="restaurant-card" data-id="sweet-corner" data-category="Desserts" data-name="The Sweet Corner desserts pastries ice cream">
+            <a class="restaurant-link" href="#restaurant/sweet-corner" aria-label="View The Sweet Corner menu">
+              <div class="card-image dessert-dish">
+                <span class="tag">15% OFF</span>
+              </div>
+            </a>
+            <div class="card-body">
+              <a class="restaurant-info" href="#restaurant/sweet-corner">
+                <div class="card-title"><h3>The Sweet Corner</h3><span>★ 4.6</span></div>
+                <p>Desserts · Pastries · Ice Cream</p>
+                <div class="meta"><span>15–25 min</span><span aria-hidden="true">•</span><span>$0.99 delivery</span></div>
+              </a>
+              <button class="add-button" type="button" data-restaurant="sweet-corner" data-item="featured">Add</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty-results" id="searchEmpty" role="status" hidden>
+          No restaurants match your search. Try another name or cuisine.
+        </p>
+      </section>
+    </div>
+
+    <div id="menuPage" class="page-view" hidden></div>
+    <div id="checkoutPage" class="page-view" hidden></div>
+    <div id="deliveryPage" class="page-view" hidden></div>
+  </main>
+
+  <aside class="cart-panel" id="cartPanel" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-header">
+      <h2 id="cartTitle">Your cart</h2>
+      <button id="closeCart" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <p class="empty-cart">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <p class="cart-total"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></p>
+      <button class="primary-button" id="checkoutButton" type="button" disabled>Continue to checkout</button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <footer class="site-footer">
+    <div class="brand"><img src="./bitedash-logo-light.svg" alt="BiteDash" height="40"></div>
+    <p>Good food, delivered fast.</p>
+    <a class="rider-footer-link" href="./bitedashriders.html/bitedasriders.html">Become a delivery rider</a>
+  </footer>
+
+  <div class="pay-banner" id="payBanner" role="status" hidden></div>
+  <script src="./script.js"></script>
+  <script src="./intro.js"></script>
+</body>
+</html>
